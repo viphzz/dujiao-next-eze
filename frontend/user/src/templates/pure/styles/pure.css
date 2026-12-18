@@ -1,0 +1,140 @@
+/* =========================================================================
+   Dujiao-Next — pure 模板设计令牌（极简清单风：冷灰画布 + 纯白浮层卡 + 炭黑强调）
+   作用域限定在 .pure-scope 与 body.pure-tokens，不影响 classic / vault / atelier。
+   ========================================================================= */
+
+.pure-scope,
+body.pure-tokens {
+  --pure-bg-page: #f3f5f9;
+  --pure-bg-surface: #ffffff;
+  --pure-bg-soft: #f5f6fa;
+  --pure-bg-hover: #eef1f6;
+  --pure-border: #e8ebf0;
+  --pure-border-strong: #d4d9e2;
+
+  --pure-ink: #111827;
+  --pure-ink-hover: #27272a;
+  --pure-ink-2: #4b5563;
+  --pure-ink-3: #8a94a6;
+
+  --pure-auto-bg: #ecfdf5;
+  --pure-auto-ink: #059669;
+  --pure-manual-bg: #eff6ff;
+  --pure-manual-ink: #2563eb;
+  --pure-soldout-bg: #f3f4f6;
+  --pure-soldout-ink: #9ca3af;
+
+  --pure-shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
+  --pure-shadow-float: 0 12px 32px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--pure-border);
+
+  /* 驱动全局 --ui-* 令牌，使所有回落页与 shadcn 组件继承极简黑白灰风格 */
+  --ui-bg-page: var(--pure-bg-page);
+  --ui-bg-elevated: var(--pure-bg-surface);
+  --ui-bg-soft: var(--pure-bg-soft);
+  --ui-bg-muted: var(--pure-bg-hover);
+  --ui-bg-overlay: rgba(255, 255, 255, 0.92);
+  --ui-bg-overlay-strong: rgba(255, 255, 255, 0.98);
+
+  --ui-text-primary: var(--pure-ink);
+  --ui-text-secondary: var(--pure-ink-2);
+  --ui-text-muted: var(--pure-ink-3);
+  --ui-text-on-accent: #ffffff;
+
+  --ui-border: var(--pure-border);
+  --ui-border-strong: var(--pure-border-strong);
+
+  --ui-accent: var(--pure-ink);
+  --ui-accent-hover: var(--pure-ink-hover);
+  --ui-accent-soft: rgba(17, 24, 39, 0.08);
+  --ui-accent-warm: #d97706;
+  --ui-accent-warm-hover: #b45309;
+  --ui-accent-warm-soft: rgba(217, 119, 6, 0.1);
+
+  --ui-success: #059669;
+  --ui-success-soft: #ecfdf5;
+  --ui-warning: #d97706;
+  --ui-warning-soft: #fffbeb;
+  --ui-danger: #dc2626;
+  --ui-danger-soft: #fef2f2;
+  --ui-info: #2563eb;
+  --ui-info-soft: #eff6ff;
+  --ui-focus-ring: rgba(17, 24, 39, 0.18);
+
+  --ui-price-primary: var(--pure-ink);
+  --ui-price-promotion: #dc2626;
+  --ui-price-original: var(--pure-ink-3);
+
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 14px;
+  --ui-radius-lg: 20px;
+  --ui-radius-xl: 20px;
+
+  --ui-shadow-1: var(--pure-shadow-card);
+  --ui-shadow-2: var(--pure-shadow-card);
+  --ui-shadow-3: var(--pure-shadow-float);
+  --ui-shadow-soft: var(--pure-shadow-card);
+  --ui-shadow-card: var(--pure-shadow-card);
+}
+
+.dark .pure-scope,
+.dark body.pure-tokens {
+  --pure-bg-page: #0c0f16;
+  --pure-bg-surface: #151924;
+  --pure-bg-soft: #1c2231;
+  --pure-bg-hover: #242b3d;
+  --pure-border: rgba(255, 255, 255, 0.09);
+  --pure-border-strong: rgba(255, 255, 255, 0.17);
+
+  --pure-ink: #f8fafc;
+  --pure-ink-hover: #e2e8f0;
+  --pure-ink-2: #cbd5e1;
+  --pure-ink-3: #8b95a8;
+
+  --pure-auto-bg: rgba(16, 185, 129, 0.16);
+  --pure-auto-ink: #34d399;
+  --pure-manual-bg: rgba(59, 130, 246, 0.16);
+  --pure-manual-ink: #60a5fa;
+  --pure-soldout-bg: rgba(255, 255, 255, 0.07);
+  --pure-soldout-ink: #64748b;
+
+  --pure-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28);
+  --pure-shadow-float: 0 16px 36px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--pure-border);
+
+  --ui-bg-overlay: rgba(21, 25, 36, 0.92);
+  --ui-bg-overlay-strong: rgba(21, 25, 36, 0.98);
+  --ui-accent: #f8fafc;
+  --ui-accent-hover: #e2e8f0;
+  --ui-text-on-accent: #111827;
+  --ui-accent-soft: rgba(248, 250, 252, 0.12);
+  --ui-focus-ring: rgba(248, 250, 252, 0.24);
+}
+
+.pure-scope {
+  background-color: var(--pure-bg-page);
+  color: var(--pure-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.pure-card {
+  background-color: var(--pure-bg-surface);
+  border: 1px solid var(--pure-border);
+  border-radius: 20px;
+  box-shadow: var(--pure-shadow-card);
+}
+
+body.pure-tokens :is([role='dialog'], [role='alertdialog']) {
+  border: 1px solid var(--pure-border);
+  box-shadow: var(--pure-shadow-float);
+  border-radius: 20px;
+}
+
+.pure-icon-stage {
+  background-color: #ffffff !important;
+}
+
+.pure-search-input::-webkit-search-cancel-button {
+  display: none;
+}
